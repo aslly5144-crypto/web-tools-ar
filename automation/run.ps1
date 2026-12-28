@@ -19,15 +19,12 @@ while ($true) {
         if ($accts -isnot [System.Array]) { $accts = @($accts) }
         $ready = @($accts | Where-Object { $_.enabled -eq $true -and $_.email -and $_.password -and $placeholders -notcontains $_.password }).Count -gt 0
     } catch {}
-    $keyPath = Join-Path $dir "api_key.txt"
-    $hasKey = [bool]$env:ANTHROPIC_API_KEY -or ((Test-Path $keyPath) -and ((Get-Content $keyPath -Raw).Trim().Length -gt 0))
-    if ($ready -and $hasKey) { break }
-    $wait = @()
-    if (-not $ready) { $wait += "App Password في accounts.json" }
-    if (-not $hasKey) { $wait += "مفتاح Claude في api_key.txt" }
-    Write-Host ("[انتظار] " + ($wait -join " + ")) -ForegroundColor Yellow
+    if ($ready) { break }
+    Write-Host "[انتظار] App Password في accounts.json (أو افتح http://127.0.0.1:8765)" -ForegroundColor Yellow
     Start-Sleep -Seconds 10
 }
+$keyPath = Join-Path $dir "api_key.txt"
+$hasKey = [bool]$env:ANTHROPIC_API_KEY -or ((Test-Path $keyPath) -and ((Get-Content $keyPath -Raw).Trim().Length -gt 0))
 
 & $py.Source -c "import anthropic" 2>$null
 if ($LASTEXITCODE -ne 0) {

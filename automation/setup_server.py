@@ -50,8 +50,8 @@ PAGE = """<!DOCTYPE html>
     <label>2) App Password بتاع الإيميل (مش باسورد الحساب العادي)</label>
     <input name="app_password" type="password" required placeholder="من myaccount.google.com/apppasswords" autocomplete="off">
 
-    <label>3) مفتاح Claude API</label>
-    <input name="api_key" type="password" required placeholder="sk-ant-..." autocomplete="off">
+    <label>3) مفتاح Claude API (اختياري — سيبه فاضي للرد الثابت المجاني)</label>
+    <input name="api_key" type="password" placeholder="sk-ant-... (اختياري)" autocomplete="off">
 
     <button type="submit">احفظ وابدأ الأتمتة</button>
   </form>
@@ -96,11 +96,11 @@ class Handler(BaseHTTPRequestHandler):
         password = data.get("app_password", "")
         api_key = data.get("api_key", "")
 
-        if not email or "@" not in email or not password or not api_key:
+        if not email or "@" not in email or not password:
             self.send_response(400)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
-            self.wfile.write("بيانات ناقصة، ارجع وحاول تاني.".encode("utf-8"))
+            self.wfile.write("الإيميل وApp Password مطلوبين. ارجع وحاول تاني.".encode("utf-8"))
             return
 
         accounts = [{
@@ -116,12 +116,13 @@ class Handler(BaseHTTPRequestHandler):
         }]
         with open(ACCOUNTS_FILE, "w", encoding="utf-8") as f:
             json.dump(accounts, f, ensure_ascii=False, indent=2)
-        with open(KEY_FILE, "w", encoding="utf-8") as f:
-            f.write(api_key + "\n")
-        try:
-            os.chmod(KEY_FILE, 0o600)
-        except OSError:
-            pass
+        if api_key:
+            with open(KEY_FILE, "w", encoding="utf-8") as f:
+                f.write(api_key + "\n")
+            try:
+                os.chmod(KEY_FILE, 0o600)
+            except OSError:
+                pass
 
         body = SUCCESS.encode("utf-8")
         self.send_response(200)

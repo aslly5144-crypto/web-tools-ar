@@ -242,13 +242,8 @@ def main():
         log("لا توجد حسابات جاهزة بعد. افتح accounts.json واستبدل كلمة APP_PASSWORD بـ App Password الحقيقي.")
         return 1
 
-    while not accounts or not has_claude_key():
-        missing = []
-        if not accounts:
-            missing.append("App Password في accounts.json")
-        if not has_claude_key():
-            missing.append("مفتاح Claude في api_key.txt")
-        log(f"في انتظار إدخال: {' + '.join(missing)} ... (فحص كل 10 ثواني)")
+    while not accounts:
+        log("في انتظار App Password في accounts.json (أو افتح http://127.0.0.1:8765) ... فحص كل 10 ثواني")
         time.sleep(10)
         accounts = active_accounts()
 
