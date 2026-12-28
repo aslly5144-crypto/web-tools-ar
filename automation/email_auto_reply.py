@@ -214,25 +214,48 @@ def poll_account(account, settings, reply_body, claude_agent=None):
     return handled
 
 
+PLACEHOLDERS = ("GMAIL_APP_PASSWORD", "OUTLOOK_APP_PASSWORD", "YAHOO_APP_PASSWORD", "ZOHO_APP_PASSWORD", "APP_PASSWORD")
+
+
+def active_accounts():
+    accounts = load_json(ACCOUNTS_FILE, [])
+    return [
+        a for a in accounts
+        if a.get("enabled", True) and a.get("email") and a.get("password")
+        and a["password"] not in PLACEHOLDERS
+    ]
+
+
+def has_claude_key():
+    if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
+        return True
+    key_file = os.path.join(BASE, "api_key.txt")
+    return os.path.exists(key_file) and bool(open(key_file, "r", encoding="utf-8").read().strip())
+
+
 def main():
     once = "--once" in sys.argv
     settings = load_json(SETTINGS_FILE, {})
-    accounts = load_json(ACCOUNTS_FILE, [])
-    placeholders = ("GMAIL_APP_PASSWORD", "OUTLOOK_APP_PASSWORD", "YAHOO_APP_PASSWORD", "ZOHO_APP_PASSWORD", "APP_PASSWORD")
-    accounts = [
-        a for a in accounts
-        if a.get("enabled", True) and a.get("email") and a.get("password")
-        and a["password"] not in placeholders
-    ]
+    accounts = active_accounts()
 
-    if not accounts:
-        log("لا توجد حسابات جاهزة بعد. افتح accounts.json واستبدل كلمة APP_PASSWORD بـ App Password الحقيقي لكل إيميل.")
+    if once and not accounts:
+        log("لا توجد حسابات جاهزة بعد. افتح accounts.json واستبدل كلمة APP_PASSWORD بـ App Password الحقيقي.")
         return 1
+
+    while not accounts or not has_claude_key():
+        missing = []
+        if not accounts:
+            missing.append("App Password في accounts.json")
+        if not has_claude_key():
+            missing.append("مفتاح Claude في api_key.txt")
+        log(f"في انتظار إدخال: {' + '.join(missing)} ... (فحص كل 10 ثواني)")
+        time.sleep(10)
+        accounts = active_accounts()
 
     reply_body = build_reply(settings)
     claude_agent = load_claude_agent()
     poll_seconds = int(settings.get("poll_seconds", 60))
-    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية | Claude: {'مفعّل' if claude_agent else 'غير متاح'}")
+    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية | Claude: {'مفعّل' if claude_agent else 'الرد الثابت'}")
 
     while True:
         for account in accounts:
