@@ -17,7 +17,7 @@ while ($true) {
     try {
         $accts = Get-Content $accountsPath -Raw | ConvertFrom-Json
         if ($accts -isnot [System.Array]) { $accts = @($accts) }
-        $ready = @($accts | Where-Object { $_.enabled -eq $true -and $_.email -and $_.password -and $placeholders -notcontains $_.password }).Count -gt 0
+        $ready = @($accts | Where-Object { $_.enabled -eq $true -and $_.email -and $_.password -and ($_.password.ToUpper() -notlike "*APP_PASSWORD*") }).Count -gt 0
     } catch {}
     if ($ready) { break }
     Write-Host "[انتظار] App Password في accounts.json (أو افتح http://127.0.0.1:8765)" -ForegroundColor Yellow
@@ -25,11 +25,17 @@ while ($true) {
 }
 $keyPath = Join-Path $dir "api_key.txt"
 $hasKey = [bool]$env:ANTHROPIC_API_KEY -or ((Test-Path $keyPath) -and ((Get-Content $keyPath -Raw).Trim().Length -gt 0))
-
-& $py.Source -c "import anthropic" 2>$null
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "تثبيت مكتبة Claude (anthropic)..." -ForegroundColor Yellow
-    & $py.Source -m pip install -r (Join-Path $dir "requirements.txt")
+if ($hasKey) {
+    try {
+        $ErrorActionPreference = "Continue"
+        & $py.Source -c "import anthropic" 2>$null
+        $code = $LASTEXITCODE
+        $ErrorActionPreference = "Stop"
+    } catch { $code = 1; $ErrorActionPreference = "Stop" }
+    if ($code -ne 0) {
+        Write-Host "تثبيت مكتبة Claude (anthropic)..." -ForegroundColor Yellow
+        & $py.Source -m pip install -r (Join-Path $dir "requirements.txt")
+    }
 }
 Write-Host "بدء الرد التلقائي على الإيميلات بـ Claude..." -ForegroundColor Green
 & $py.Source (Join-Path $dir "email_auto_reply.py") @args

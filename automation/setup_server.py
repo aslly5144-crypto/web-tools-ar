@@ -80,6 +80,20 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         pass  # never log request bodies or credentials
 
+    def _bad(self, msg):
+        body = (
+            "<!DOCTYPE html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><title>تنبيه</title>"
+            "<style>body{font-family:sans-serif;background:#fff5f5;padding:30px}"
+            ".box{max-width:520px;margin:auto;background:#fff;border:2px solid #e53e3e;padding:24px;border-radius:12px;line-height:1.8;color:#742a2a;font-weight:700}"
+            "a{display:inline-block;margin-top:16px;color:#2b6cb0}</style></head>"
+            f"<body><div class='box'>{msg}<br><a href='/'>رجوع للنموذج</a></div></body></html>"
+        ).encode("utf-8")
+        self.send_response(400)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         body = PAGE.encode("utf-8")
         self.send_response(200)
@@ -96,11 +110,18 @@ class Handler(BaseHTTPRequestHandler):
         password = data.get("app_password", "")
         api_key = data.get("api_key", "")
 
+        pw_clean = password.replace(" ", "")
         if not email or "@" not in email or not password:
-            self.send_response(400)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.end_headers()
-            self.wfile.write("الإيميل وApp Password مطلوبين. ارجع وحاول تاني.".encode("utf-8"))
+            msg = "الإيميل وApp Password مطلوبين. ارجع وحاول تاني."
+            self._bad(msg)
+            return
+        if len(pw_clean) != 16 or not pw_clean.isalnum():
+            msg = (
+                "ده مش App Password! الكود المطلوب بيكون 16 حرف (مش باسورد حسابك العادي). "
+                "افتح myaccount.google.com/apppasswords وأنشئ كلمة مرور تطبيق جديدة، ثم الصق الـ 16 حرف هنا. "
+                "وبما إنك كتبت باسوردك العادي هنا، يُنصح تغيّره من إعدادات حسابك."
+            )
+            self._bad(msg)
             return
 
         accounts = [{

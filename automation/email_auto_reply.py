@@ -214,15 +214,12 @@ def poll_account(account, settings, reply_body, claude_agent=None):
     return handled
 
 
-PLACEHOLDERS = ("GMAIL_APP_PASSWORD", "OUTLOOK_APP_PASSWORD", "YAHOO_APP_PASSWORD", "ZOHO_APP_PASSWORD", "APP_PASSWORD")
-
-
 def active_accounts():
     accounts = load_json(ACCOUNTS_FILE, [])
     return [
         a for a in accounts
         if a.get("enabled", True) and a.get("email") and a.get("password")
-        and a["password"] not in PLACEHOLDERS
+        and "APP_PASSWORD" not in a["password"].upper()
     ]
 
 
