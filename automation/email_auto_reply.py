@@ -19,6 +19,9 @@ from email.header import decode_header, make_header
 from email.message import EmailMessage
 from email.utils import parseaddr
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
 SETTINGS_FILE = os.path.join(BASE, "settings.json")
@@ -184,10 +187,15 @@ def main():
     once = "--once" in sys.argv
     settings = load_json(SETTINGS_FILE, {})
     accounts = load_json(ACCOUNTS_FILE, [])
-    accounts = [a for a in accounts if a.get("enabled", True) and a.get("email") and a.get("password")]
+    placeholders = ("GMAIL_APP_PASSWORD", "OUTLOOK_APP_PASSWORD", "YAHOO_APP_PASSWORD", "ZOHO_APP_PASSWORD", "APP_PASSWORD")
+    accounts = [
+        a for a in accounts
+        if a.get("enabled", True) and a.get("email") and a.get("password")
+        and a["password"] not in placeholders
+    ]
 
     if not accounts:
-        log("لا توجد حسابات مُعدّة. انسخ accounts.example.json إلى accounts.json واملأ بياناتك.")
+        log("لا توجد حسابات جاهزة بعد. افتح accounts.json واستبدل كلمة APP_PASSWORD بـ App Password الحقيقي لكل إيميل.")
         return 1
 
     reply_body = build_reply(settings)
