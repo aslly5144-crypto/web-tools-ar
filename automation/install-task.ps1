@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $accounts = Join-Path $dir "accounts.json"
 if (-not (Test-Path $accounts)) {

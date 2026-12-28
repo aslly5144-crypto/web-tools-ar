@@ -20,4 +20,5 @@ python claude_agent.py "توفير وقت أصحاب المشاريع الصغي
 
 ## التشغيل الدائم
 
-شغّل `.\install-task.ps1` بعد الإعداد، وسيبدأ السكربت تلقائيًا مع كل دخول للويندوز. للإيقاف: `Ctrl+C` أو احذف المهمة من Task Scheduler باسم `EmailAutoReply`.
+`.\install-startup.ps1` اتثبّت بالفعل (بدون صلاحيات أدمن): ملف `EmailAutoReply.cmd` في مجلد Startup بيشغّل `run.ps1` مع كل دخول للويندوز، والسكربت بيستنى لحد ما تدخل المفاتيح ويبدأ لوحده.
+لو عندك صلاحيات أدمن، تقدر تستخدم `.\install-task.ps1` بداله (Task Scheduler). للإيقاف احذف `EmailAutoReply.cmd` من مجلد Startup أو أغلق نافذة الباورشيل.
