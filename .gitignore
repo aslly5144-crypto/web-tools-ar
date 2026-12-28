@@ -6,3 +6,5 @@ accounts.json
 automation/state/
 *.pyc
 
+api_key.txt
+

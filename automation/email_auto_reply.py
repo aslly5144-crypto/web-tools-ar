@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Auto-responder for multiple email accounts (stdlib only).
+"""Claude-powered auto-responder for multiple email accounts.
 
-Polls IMAP inboxes for new messages, sends a ready Arabic reply via SMTP,
-and logs every inquiry as a lead. Credentials stay in accounts.json (gitignored).
+Polls IMAP inboxes for new messages, drafts a tailored Arabic reply with Claude
+(falls back to a static template), sends it via SMTP, and logs every inquiry as
+a lead. Credentials stay in accounts.json / environment (gitignored).
 """
 
 import csv
+import importlib.util
 import imaplib
 import json
 import os
@@ -61,6 +63,29 @@ def decode_str(value):
         return str(make_header(decode_header(value)))
     except Exception:
         return str(value)
+
+
+def load_claude_agent():
+    path = os.path.join(BASE, "claude_agent.py")
+    if not os.path.exists(path):
+        return None
+    spec = importlib.util.spec_from_file_location("claude_agent", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def body_text(parsed):
+    try:
+        plain = parsed.get_body(preferencelist=("plain",))
+        if plain is None:
+            return ""
+        content = plain.get_content()
+        if isinstance(content, bytes):
+            content = content.decode(plain.get_content_charset() or "utf-8", errors="replace")
+        return re.sub(r"\n{3,}", "\n\n", content).strip()[:2500]
+    except Exception:
+        return ""
 
 
 def is_auto_message(sender, subject):
@@ -136,7 +161,7 @@ def log_lead(name, email_addr, subject):
         ])
 
 
-def poll_account(account, settings, reply_body):
+def poll_account(account, settings, reply_body, claude_agent=None):
     email_addr = account["email"]
     state_file = os.path.join(STATE_DIR, f"processed_{re.sub(r'[^a-zA-Z0-9_.-]', '_', email_addr)}.json")
     processed = set(load_json(state_file, []))
@@ -155,7 +180,7 @@ def poll_account(account, settings, reply_body):
             uid = uid.decode()
             if uid in processed:
                 continue
-            status, msg_data = imap.fetch(uid, "(BODY.PEEK[HEADER])")
+            status, msg_data = imap.fetch(uid, "(BODY.PEEK[])")
             if status != "OK" or not msg_data or not isinstance(msg_data[0], tuple):
                 continue
             raw = msg_data[0][1]
@@ -170,7 +195,13 @@ def poll_account(account, settings, reply_body):
                 continue
 
             try:
-                send_reply(account, addr, subject, reply_body)
+                incoming = body_text(parsed)
+                personalized = reply_body
+                if claude_agent is not None:
+                    personalized, _ = claude_agent.generate_reply(
+                        name, addr, subject, incoming, reply_body, settings
+                    )
+                send_reply(account, addr, subject, personalized)
                 log_lead(name, addr, subject)
                 processed.add(uid)
                 handled += 1
@@ -199,13 +230,14 @@ def main():
         return 1
 
     reply_body = build_reply(settings)
+    claude_agent = load_claude_agent()
     poll_seconds = int(settings.get("poll_seconds", 60))
-    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية")
+    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية | Claude: {'مفعّل' if claude_agent else 'غير متاح'}")
 
     while True:
         for account in accounts:
             try:
-                poll_account(account, settings, reply_body)
+                poll_account(account, settings, reply_body, claude_agent)
             except Exception as exc:
                 log(f"{account.get('email')}: خطأ في الفحص: {exc}")
         if once:
