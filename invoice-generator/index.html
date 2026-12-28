@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولد الفواتير | Invoice Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">ف</div>
+        <div>
+          <h1>مولد الفواتير</h1>
+          <p>أنشئ فاتورة احترافية واطبعها PDF في ثوانٍ</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btnSample" type="button">مثال جاهز</button>
+        <button class="btn btn-primary" id="btnPrint" type="button">حفظ / طباعة PDF</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel editor">
+        <div class="panel-head">
+          <h2>بيانات الفاتورة</h2>
+          <span class="muted">املأ البيانات وستتحدث المعاينة تلقائيًا</span>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>اسم النشاط / الشركة</span>
+            <input id="bizName" type="text" placeholder="مثال: استوديو الأفق" />
+          </label>
+          <label class="field">
+            <span>شعار (حرف أو حرفين)</span>
+            <input id="bizLogo" type="text" maxlength="2" placeholder="أ" />
+          </label>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>بريد / هاتف النشاط</span>
+            <input id="bizContact" type="text" placeholder="hello@business.com | 01000000000" />
+          </label>
+          <label class="field">
+            <span>عنوان النشاط</span>
+            <input id="bizAddress" type="text" placeholder="القاهرة، مصر" />
+          </label>
+        </div>
+
+        <hr class="sep" />
+
+        <div class="grid2">
+          <label class="field">
+            <span>اسم العميل</span>
+            <input id="clientName" type="text" placeholder="اسم العميل" />
+          </label>
+          <label class="field">
+            <span>بريد / هاتف العميل</span>
+            <input id="clientContact" type="text" placeholder="client@email.com" />
+          </label>
+        </div>
+
+        <div class="grid3">
+          <label class="field">
+            <span>رقم الفاتورة</span>
+            <input id="invNumber" type="text" />
+          </label>
+          <label class="field">
+            <span>تاريخ الإصدار</span>
+            <input id="invDate" type="date" />
+          </label>
+          <label class="field">
+            <span>تاريخ الاستحقاق</span>
+            <input id="dueDate" type="date" />
+          </label>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>العملة</span>
+            <select id="currency">
+              <option value="EGP">جنيه مصري (EGP)</option>
+              <option value="SAR">ريال سعودي (SAR)</option>
+              <option value="AED">درهم إماراتي (AED)</option>
+              <option value="USD">دولار (USD)</option>
+              <option value="EUR">يورو (EUR)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>الضريبة (%)</span>
+            <input id="taxRate" type="number" min="0" max="100" step="0.5" value="0" />
+          </label>
+        </div>
+
+        <div class="items-head">
+          <h3>البنود</h3>
+          <button class="btn btn-small" id="btnAddItem" type="button">+ إضافة بند</button>
+        </div>
+
+        <div class="items-table-wrap">
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>الوصف</th>
+                <th class="n">الكمية</th>
+                <th class="n">السعر</th>
+                <th class="n">الإجمالي</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+
+        <div class="grid2">
+          <label class="field">
+            <span>ملاحظات</span>
+            <textarea id="notes" rows="3" placeholder="مثال: شكراً لتعاملكم معنا."></textarea>
+          </label>
+          <label class="field">
+            <span>شروط الدفع</span>
+            <textarea id="terms" rows="3" placeholder="مثال: الدفع خلال 7 أيام من تاريخ الفاتورة."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="panel-head preview-head">
+          <h2>المعاينة</h2>
+          <span class="muted">هكذا ستظهر الفاتورة عند الطباعة</span>
+        </div>
+        <div class="preview-wrap">
+          <div class="invoice" id="invoice">
+            <div class="inv-top">
+              <div class="inv-brand">
+                <div class="inv-logo" id="pLogo">ف</div>
+                <div>
+                  <div class="inv-biz-name" id="pBizName">اسم النشاط</div>
+                  <div class="inv-muted" id="pBizContact">البريد / الهاتف</div>
+                  <div class="inv-muted" id="pBizAddress">العنوان</div>
+                </div>
+              </div>
+              <div class="inv-meta">
+                <div class="inv-title">فاتورة</div>
+                <div class="inv-meta-row"><span>رقم الفاتورة</span><strong id="pInvNumber">-</strong></div>
+                <div class="inv-meta-row"><span>التاريخ</span><strong id="pInvDate">-</strong></div>
+                <div class="inv-meta-row"><span>الاستحقاق</span><strong id="pDueDate">-</strong></div>
+              </div>
+            </div>
+
+            <div class="inv-billto">
+              <div class="inv-label">فاتورة إلى</div>
+              <div class="inv-client" id="pClientName">اسم العميل</div>
+              <div class="inv-muted" id="pClientContact">بيانات التواصل</div>
+            </div>
+
+            <table class="inv-table">
+              <thead>
+                <tr>
+                  <th>البند</th>
+                  <th class="n">الكمية</th>
+                  <th class="n">السعر</th>
+                  <th class="n">الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody id="pItems"></tbody>
+            </table>
+
+            <div class="inv-bottom">
+              <div class="inv-notes">
+                <div class="note-block">
+                  <div class="inv-label">ملاحظات</div>
+                  <div id="pNotes" class="inv-muted">-</div>
+                </div>
+                <div class="note-block">
+                  <div class="inv-label">شروط الدفع</div>
+                  <div id="pTerms" class="inv-muted">-</div>
+                </div>
+              </div>
+              <div class="inv-totals">
+                <div class="tot-row"><span>المجموع الفرعي</span><strong id="pSubtotal">0</strong></div>
+                <div class="tot-row"><span>الضريبة (<span id="pTaxRate">0</span>%)</span><strong id="pTax">0</strong></div>
+                <div class="tot-row grand"><span>الإجمالي المستحق</span><strong id="pGrand">0</strong></div>
+              </div>
+            </div>
+
+            <div class="inv-footer">
+              <span id="pFooterBiz">اسم النشاط</span>
+              <span class="inv-muted">تم الإنشاء بواسطة مولد الفواتير</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>يعمل محليًا في متصفحك — لا يتم رفع بياناتك.</span>
+      <span class="muted">نصيحة: اضغط "حفظ / طباعة PDF" ثم اختر "Save as PDF".</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
