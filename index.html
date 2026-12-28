@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f6f7fb; --panel:#fff; --ink:#1a1f2b; --muted:#6b7285; --line:#e6e8ef; --g:#1f7a5a; --b:#2f5ea6; }
+    :root { --bg:#f6f7fb; --panel:#fff; --ink:#1a1f2b; --muted:#6b7285; --line:#e6e8ef; --g:#1f7a5a; --b:#2f5ea6; --wa:#1f8f4e; }
     *{box-sizing:border-box} body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
     .wrap{max-width:1100px;margin:0 auto;padding:32px 20px}
     .hero{background:linear-gradient(135deg,#1f7a5a 0%,#2f5ea6 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
@@ -19,12 +19,17 @@
     .g{background:#e9f6f1;color:#155a43}.b{background:#edf3fb;color:#244a84}
     .card h2{margin:0 0 8px;font-size:22px}.card p{margin:0 0 14px;color:var(--muted)}
     .meta{font-size:13px;color:#4b5565;margin-bottom:16px}
-    .btn{display:inline-block;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700}
-    .btn-g{background:var(--g);color:#fff}.btn-b{background:var(--b);color:#fff}
+    .btn{display:inline-block;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:14px}
+    .btn-g{background:var(--g);color:#fff}.btn-b{background:var(--b);color:#fff}.btn-wa{background:var(--wa);color:#fff}
     .section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
     .section h3{margin:0 0 10px;font-size:20px}
     ul{margin:0;padding-right:20px} li{margin:8px 0}
     .note{margin-top:14px;padding:12px 14px;background:#fffaf0;border:1px solid #f2e3b8;border-radius:10px;color:#6a5a2a;font-size:14px}
+    .cta{background:linear-gradient(135deg,#f0fbf6 0%,#eef4fd 100%);border:1px solid #d7e6dd;border-radius:16px;padding:24px;margin-top:18px}
+    .cta h3{margin:0 0 8px;font-size:22px}
+    .cta p{margin:0 0 14px;color:#445063}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .small{font-size:13px;color:var(--muted);margin-top:10px}
     .footer{margin-top:20px;color:var(--muted);font-size:13px}
     code{background:#f2f4f8;padding:2px 6px;border-radius:6px}
   </style>
@@ -32,8 +37,8 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <h1>مشاريع جاهزة للتشغيل</h1>
-      <p>مجموعة أدوات ويب بسيطة ومفيدة (مناسبة للفريلانسرز والأعمال الصغيرة). كل مشروع يعمل محليًا داخل المتصفح ويمكن طباعته PDF أو نشره أونلاين.</p>
+      <h1>أدوات فواتير وعروض أسعار جاهزة</h1>
+      <p>أنشئ فاتورة أو عرض سعر احترافي في دقيقة — معاينة مباشرة، خصم/ضريبة، عملات، وطباعة PDF. جرّب الديمو أو اطلب نسخة مخصصة باسم نشاطك.</p>
     </section>
 
     <div class="grid">
@@ -42,7 +47,7 @@
         <h2>مولد الفواتير</h2>
         <p>إنشاء فاتورة احترافية مع بنود وضريبة وعملات متعددة ومعاينة مباشرة وطباعة PDF.</p>
         <div class="meta">المسار: <code>invoice-generator/index.html</code></div>
-        <a class="btn btn-g" href="invoice-generator/index.html">فتح المشروع</a>
+        <a class="btn btn-g" href="invoice-generator/index.html">جرّب مولد الفواتير</a>
       </article>
 
       <article class="card">
@@ -50,17 +55,27 @@
         <h2>مولد عروض الأسعار</h2>
         <p>إنشاء عرض سعر واضح للعميل مع خصم وضريبة وتاريخ صلاحية وخانة قبول/توقيع.</p>
         <div class="meta">المسار: <code>quote-generator/index.html</code></div>
-        <a class="btn btn-b" href="quote-generator/index.html">فتح المشروع</a>
+        <a class="btn btn-b" href="quote-generator/index.html">جرّب مولد عروض الأسعار</a>
       </article>
     </div>
+
+    <section class="cta">
+      <h3>عايز نسخة باسم نشاطك؟</h3>
+      <p>أخصص لك الأداة بشعارك واسمك وبياناتك وألوانك ورابط خاص — جاهزة للاستخدام أمام عملائك.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" id="waBtn" href="https://wa.me/YOUR_WHATSAPP?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%84%D8%AF%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1/%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">اطلب نسخة مخصصة على واتساب</a>
+        <a class="btn btn-b" href="marketing/copy-paste.md">نصوص تسويق جاهزة</a>
+      </div>
+      <div class="small">ضع رقم الواتساب في رابط الزر داخل <code>index.html</code> مكان <code>YOUR_WHATSAPP</code> (مثال: 201000000000).</div>
+    </section>
 
     <section class="section">
       <h3>كيف تستفيد منها فعليًا (خطوات واقعية)</h3>
       <ul>
-        <li><strong>انشرها مجانًا:</strong> ارفع المجلد على Netlify أو GitHub Pages ليكون لديك رابط مباشر.</li>
+        <li><strong>انشرها مجانًا:</strong> الموقع منشور بالفعل على GitHub Pages.</li>
         <li><strong>استهدف مستخدمين محددين:</strong> فريلانسرز، محاسبين، مطابع صغيرة، ومتاجر خدمات. اعرض الأداة في مجموعات فيسبوك/لينكدإن المناسبة.</li>
-        <li><strong>قدّم نسخة مخصصة بفلوس:</strong> تخصيص شعار/ألوان/حقول حسب نشاط العميل (هذه أسرع طريقة للدخل).</li>
-        <li><strong>طورها لنسخة مدفوعة:</strong> حفظ العملاء والفواتير، إرسال بالإيميل، تسجيل دخول، وتقارير (SaaS بسيط).</li>
+        <li><strong>قدّم نسخة مخصصة بفلوس:</strong> تخصيص شعار/ألوان/حقول حسب نشاط العميل (أسرع طريقة للدخل).</li>
+        <li><strong>طوّرها لنسخة مدفوعة:</strong> حفظ العملاء والفواتير، إرسال بالإيميل، تسجيل دخول، وتقارير.</li>
         <li><strong>اجمع طلبات حقيقية:</strong> اسأل المستخدمين ماذا ينقصهم وعدّل بسرعة.</li>
       </ul>
       <div class="note">
@@ -68,7 +83,7 @@
       </div>
     </section>
 
-    <div class="footer">نصيحة: ابدأ بعرض الأداة على 10 عملاء محتملين اليوم واطلب منهم تجربة مجانية مقابل ملاحظة واحدة للتحسين.</div>
+    <div class="footer">ابدأ الآن: عدّل رقم الواتساب في الصفحة، ثم انشر رابط الديمو مع أحد النصوص الجاهزة في <code>marketing/copy-paste.md</code>.</div>
   </div>
 </body>
 </html>
