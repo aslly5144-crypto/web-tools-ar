@@ -1,0 +1,13 @@
+[
+  {
+    "preset": "gmail",
+    "email": "your-email@gmail.com",
+    "password": "GMAIL_APP_PASSWORD",
+    "imap_host": "imap.gmail.com",
+    "imap_port": 993,
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "smtp_ssl": true,
+    "enabled": true
+  }
+]

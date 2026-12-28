@@ -1,3 +1,8 @@
 ﻿.claude/
 *.log
 .DS_Store
+
+accounts.json
+automation/state/
+*.pyc
+
