@@ -1,4 +1,5 @@
 ﻿$ErrorActionPreference = "Stop"
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $accountsPath = Join-Path $dir "accounts.json"
 if (-not (Test-Path $accountsPath)) {
