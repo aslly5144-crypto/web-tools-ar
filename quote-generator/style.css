@@ -6,6 +6,7 @@
   font-display: swap;
 }
 
+/* لوحة الألوان الرئيسية — لتغيير لون البرنامج بالكامل عدّل قيمة --brand و--brand-dark هنا */
 :root {
   --bg: #f6f7fb;
   --panel: #ffffff;
@@ -79,6 +80,7 @@ body {
 }
 .btn-icon:hover { color: var(--danger); background: #fff3f3; }
 
+/* تخطيط الصفحة: لوحة الإدخال ولوحة المعاينة الجانبية */
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -170,7 +172,7 @@ body {
   padding-left: 8px;
 }
 
-/* Preview */
+/* المعاينة وشكل عرض السعر المطبوع */
 .preview-panel { padding: 22px; position: sticky; top: 16px; }
 .preview-wrap {
   background: #eef1f6;
@@ -315,6 +317,7 @@ body {
   .topbar { align-items: flex-start; }
 }
 
+/* إعدادات الطباعة وحفظ PDF: تُظهر المستند فقط على مقاس A4 */
 @media print {
   body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .app { max-width: none; padding: 0; margin: 0; }

@@ -35,6 +35,7 @@
     pFooterBiz: $("pFooterBiz"),
   };
 
+  // إعدادات العملات المدعومة — لإضافة عملة جديدة أضف رمزها هنا وفي قائمة select بملف index.html
   const currencyLocales = {
     EGP: "ar-EG",
     SAR: "ar-SA",
@@ -88,6 +89,7 @@
     });
   }
 
+  // حساب إجمالي البنود والضريبة وتحديث المعاينة فورًا
   function renderItemsTable() {
     const items = getItems();
     let subtotal = 0;
@@ -180,6 +182,7 @@
     render();
   }
 
+  // البيانات النموذجية عند الضغط على «مثال جاهز» — يمكنك استبدالها ببيانات نشاطك الافتراضية
   function loadSample() {
     els.bizName.value = "استوديو الأفق";
     els.bizLogo.value = "أ";
@@ -213,6 +216,7 @@
     $("btnSample").addEventListener("click", loadSample);
   }
 
+  // تهيئة الصفحة عند الفتح: رقم تلقائي وتاريخ اليوم وبند أول
   function init() {
     els.invNumber.value = defaultInvoiceNumber();
     els.invDate.value = today(0);
