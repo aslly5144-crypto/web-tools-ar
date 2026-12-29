@@ -3,136 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ø£Ø¯ÙˆØ§Øª Ø§Ù„ØªØ³ÙˆÙŠÙ‚ Ø§Ù„Ø¬Ø§Ù‡Ø²Ø©</title>
+  <title>مركز التسويق الجاهز — بوستات وأزرار مشاركة بضغطة واحدة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--bg:#f6f7fb;--panel:#fff;--ink:#1a1f2b;--muted:#6b7285;--line:#e6e8ef;--g:#1f7a5a;--b:#2f5ea6}
-    *{box-sizing:border-box} body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-    .wrap{max-width:980px;margin:0 auto;padding:28px 18px}
-    h1{margin:0 0 6px;font-size:30px}.lead{color:var(--muted);margin:0 0 20px}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-    .card h2{margin:0 0 10px;font-size:20px}
-    textarea{width:100%;min-height:170px;padding:12px;border:1px solid #d9deea;border-radius:10px;font-family:inherit;font-size:14px;resize:vertical}
-    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:0;background:var(--b);color:#fff;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none}
-    .btn.g{background:var(--g)} .btn.light{background:#eef2f7;color:#243042}
-    .note{background:#fffaf0;border:1px solid #f2e3b8;border-radius:10px;padding:12px 14px;color:#6a5a2a;font-size:14px;margin-bottom:16px}
-    .small{font-size:13px;color:var(--muted);margin-top:8px}
-    a{color:var(--b)}
+    :root{--bg:#f5f7fb;--panel:#fff;--ink:#16202e;--muted:#5b6577;--line:#e4e8f0;--g:#157a56;--b:#2b59a8;--wa:#1fa855;--fb:#1877f2;--tg:#229ed9}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    .wrap{max-width:960px;margin:0 auto;padding:26px 16px 50px}
+    h1{margin:0 0 6px;font-size:28px}
+    .lead{color:var(--muted);margin:0 0 20px}
+    .how{background:#e9f8ef;border:1px solid #bfe8cf;border-radius:14px;padding:16px 20px;margin-bottom:22px}
+    .how strong{color:var(--g)}
+    .links-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+    .links-bar a{background:#fff;border:1px solid var(--line);color:var(--b);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:20px;box-shadow:0 4px 12px rgba(22,32,46,.04)}
+    .card h2{margin:0 0 6px;font-size:20px}
+    .card .hint{margin:0 0 12px;color:var(--muted);font-size:14px}
+    textarea{width:100%;min-height:200px;padding:14px;border:1px solid #d4dae6;border-radius:12px;font-family:inherit;font-size:16px;line-height:1.8;background:#fcfdff;resize:vertical;color:var(--ink)}
+    textarea:focus{outline:2px solid var(--g);border-color:transparent}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    .btn{border:0;border-radius:10px;padding:10px 16px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#fff;transition:.15s}
+    .btn:hover{opacity:.92}
+    .b-copy{background:#16202e}
+    .b-wa{background:var(--wa)}
+    .b-fb{background:var(--fb)}
+    .b-tg{background:var(--tg)}
+    .b-x{background:#000}
+    .toast{position:fixed;bottom:20px;right:20px;background:#16202e;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+    .toast.show{opacity:1}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Ø£Ø¯ÙˆØ§Øª Ø§Ù„ØªØ³ÙˆÙŠÙ‚ Ø§Ù„Ø¬Ø§Ù‡Ø²Ø©</h1>
-    <p class="lead">Ø§Ù†Ø³Ø® Ø§Ù„Ù†ØµÙˆØµ Ø£Ùˆ Ø´Ø§Ø±Ùƒ Ø§Ù„Ø¯ÙŠÙ…Ùˆ Ù…Ø¨Ø§Ø´Ø±Ø©. ÙƒÙ„ Ø´ÙŠØ¡ Ø¬Ø§Ù‡Ø².</p>
+    <h1>مركز التسويق الجاهز — انشر في دقيقة</h1>
+    <p class="lead">كل بوست جاهز وفيه لينك الأدوات المجانية والعينة المجانية وروابط الباقات المدفوعة.</p>
 
-    <div class="note">
-      Ø±Ø§Ø¨Ø· Ø§Ù„Ø¯ÙŠÙ…Ùˆ: <a href="https://aslly5144-crypto.github.io/web-tools-ar/" target="_blank">https://aslly5144-crypto.github.io/web-tools-ar/</a>
-      <br>Ø±Ù‚Ù… Ø§Ù„ÙˆØ§ØªØ³Ø§Ø¨ Ø§Ù„Ø­Ø§Ù„ÙŠ: <strong>201552620088</strong> (ÙŠÙ…ÙƒÙ† ØªØºÙŠÙŠØ±Ù‡ Ù…Ù† Ø§Ù„Ù…Ù„ÙØ§Øª Ø¹Ù†Ø¯ Ø§Ù„Ø­Ø§Ø¬Ø©).
+    <div class="how">
+      <strong>طريقة النشر (3 ثواني لكل بوست):</strong><br>
+      1) اضغط زر المشاركة اللي تحبه (واتساب / فيسبوك / تيليجرام).<br>
+      2) النص بيتنسخ تلقائياً — في فيسبوك الصقه <b>Ctrl+V</b> في نافذة المشاركة (أو انشره مباشرة في الجروب اللي هيفتح).<br>
+      3) في واتساب اختار «حالتي / Status» أو الجروبات أو العملاء وابعت.
+    </div>
+
+    <div class="links-bar">
+      <a href="../">🏠 الصفحة الرئيسية</a>
+      <a href="banner.html" target="_blank">🖼️ بانر إعلاني جاهز (لقطة شاشة)</a>
+      <a href="leads-tracker.csv" download>📊 ملف متابعة العملاء CSV</a>
+      <a href="https://medomedonazih.gumroad.com" target="_blank">🏪 متجر Gumroad</a>
     </div>
 
     <div class="card">
-      <h2>1) Ù…Ù†Ø´ÙˆØ± ÙÙŠØ³Ø¨ÙˆÙƒ / Ø¬Ø±ÙˆØ¨Ø§Øª</h2>
-      <textarea id="post1">Ù„Ùˆ Ø¨ØªØ·Ù„Ø¹ ÙÙˆØ§ØªÙŠØ± Ø£Ùˆ Ø¹Ø±ÙˆØ¶ Ø£Ø³Ø¹Ø§Ø± Ù„Ø¹Ù…Ù„Ø§Ø¦Ùƒ ÙˆØ¨ØªØ¶ÙŠØ¹ ÙˆÙ‚Øª ÙÙŠ Ø§Ù„ØªÙ†Ø³ÙŠÙ‚:
+      <h2>1) بوست الجروبات والصفحات — الأدوات المجانية + العينة</h2>
+      <p class="hint">الأفضل للنشر في جروبات الفريلانسرز وأصحاب المشاريع الصغيرة والمحاسبين (غالباً يجيب أكبر تفاعل لأنه مجاني).</p>
+      <textarea id="p1">🔥 مجاناً بدون تسجيل: اعمل فاتورة أو عرض سعر احترافي PDF في دقيقة من موبايلك أو كمبيوترك!
 
-Ø¹Ù…Ù„Øª Ø£Ø¯Ø§Ø© Ø¨Ø³ÙŠØ·Ø© ØªØ®Ù„Ù‘ÙŠÙƒ ØªØ¹Ù…Ù„ ÙØ§ØªÙˆØ±Ø© Ø£Ùˆ Ø¹Ø±Ø¶ Ø³Ø¹Ø± Ø§Ø­ØªØ±Ø§ÙÙŠ Ø¬Ø§Ù‡Ø² PDF ÙÙŠ Ø¯Ù‚ÙŠÙ‚Ø©.
+✅ مولد فواتير مجاني (بحساب تلقائي للإجمالي والضريبة):
+https://aslly5144-crypto.github.io/web-tools-ar/invoice-generator/
 
-âœ… Ù…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¨Ø§Ø´Ø±Ø©
-âœ… Ø¶Ø±ÙŠØ¨Ø©/Ø®ØµÙ…/Ø¹Ù…Ù„Ø§Øª
-âœ… Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„Ø·Ø¨Ø§Ø¹Ø© PDF
-âœ… Ø´ØºØ§Ù„Ø© Ù…Ù† Ø§Ù„Ù…ÙˆØ¨Ø§ÙŠÙ„ Ø£Ùˆ Ø§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ±
+✅ مولد عروض أسعار مجاني:
+https://aslly5144-crypto.github.io/web-tools-ar/quote-generator/
 
-Ø¬Ø±Ù‘Ø¨ Ø§Ù„Ø¯ÙŠÙ…Ùˆ Ù‡Ù†Ø§:
+🎁 وكمان عينة مجانية: ملف Excel متتبع الميزانية الشهرية بمعادلات جاهزة — حمّله فوراً:
+https://medomedonazih.gumroad.com/l/nglasb
+
+ولو حابب باقة قوالب كاملة (فاتورة + خطة محتوى 30 يوم + بروبوزال + CV) بـ $5 فقط:
+https://medomedonazih.gumroad.com/l/zfjied
+
+📌 كل الملفات والقوالب هنا: https://aslly5144-crypto.github.io/web-tools-ar/</textarea>
+      <div class="actions">
+        <button class="btn b-wa" data-target="p1" data-net="wa">واتساب</button>
+        <button class="btn b-fb" data-target="p1" data-net="fb">فيسبوك</button>
+        <button class="btn b-tg" data-target="p1" data-net="tg">تيليجرام</button>
+        <button class="btn b-x" data-target="p1" data-net="x">منصة X</button>
+        <button class="btn b-copy" data-target="p1">نسخ فقط</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2) حالة واتساب (Status) — قصير وجذاب</h2>
+      <p class="hint">انشره في حالتك مرتين يومياً (الصبح وبعد الضهر) — لا تحذف رقم الواتساب.</p>
+      <textarea id="p2">أصحاب الشغل والمشاريع الصغيرة 👋
+سيبك من برامج الفواتير المدفوعة!
+اعمل فاتورة أو عرض سعر احترافي PDF مجاناً في دقيقة من هنا 👇
 https://aslly5144-crypto.github.io/web-tools-ar/
 
-ÙˆÙ„Ùˆ Ø¹Ø§ÙŠØ² Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ø¨Ø§Ø³Ù… Ù†Ø´Ø§Ø·Ùƒ ÙˆØ´Ø¹Ø§Ø±Ùƒ ÙˆØ£Ù„ÙˆØ§Ù†Ùƒ ÙˆØ±Ø§Ø¨Ø· Ø®Ø§Øµ Ø¨ÙŠÙƒØŒ Ø§Ø¨Ø¹ØªÙ„ÙŠ ÙˆØ§ØªØ³Ø§Ø¨:
+🎁 وخد عينة Excel مجانية لميزانيتك الشهرية:
+https://medomedonazih.gumroad.com/l/nglasb
+
+وللتخصيص على مقاس شركتك كلّمني واتساب: 01552620088</textarea>
+      <div class="actions">
+        <button class="btn b-wa" data-target="p2" data-net="wa">واتساب</button>
+        <button class="btn b-fb" data-target="p2" data-net="fb">فيسبوك</button>
+        <button class="btn b-tg" data-target="p2" data-net="tg">تيليجرام</button>
+        <button class="btn b-copy" data-target="p2">نسخ فقط</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3) بوست بيع الباقة المدفوعة ($5) — للجروبات المسموح فيها بيع</h2>
+      <p class="hint">ركّز على توفير الوقت: كل قوالب الأعمال في ملف واحد بـ $5 بدل ما تعملها من الصفر.</p>
+      <textarea id="p3">📦 وفّر ساعات من الشغل اليدوي — باقة قوالب الأعمال الجاهزة بـ $5 فقط!
+
+جاهزة للتعديل والتحميل الفوري، وفيها:
+📄 نموذج فاتورة احترافي
+📅 خطة محتوى كاملة لمدة 30 يوم لصفحتك
+💼 نموذج عرض خدمات (Proposal) يقنع العميل
+🧾 نموذج CV احترافي
+
+🎁 جرّب عينتنا المجانية الأول (متتبع الميزانية الشهرية Excel):
+https://medomedonazih.gumroad.com/l/nglasb
+
+🛒 اطلب الباقة الكاملة ($5) واستلمها فوراً:
+https://medomedonazih.gumroad.com/l/zfjied
+
+✨ ولسه فيه حقيبة متكاملة (ميزانية + Pitch Deck + رسائل عملاء) بـ $9:
+https://medomedonazih.gumroad.com/l/udsdjm
+
+🎨 ولو عايزها متخصصة باسم شركتك وألوانك ($27) أو عندك استفسار: واتساب 01552620088
 https://wa.me/201552620088</textarea>
-      <div class="row">
-        <button class="btn" onclick="copyText('post1')">Ù†Ø³Ø® Ø§Ù„Ù…Ù†Ø´ÙˆØ±</button>
-        <a class="btn light" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Faslly5144-crypto.github.io%2Fweb-tools-ar%2F">Ù…Ø´Ø§Ø±ÙƒØ© Ø§Ù„Ø±Ø§Ø¨Ø· Ø¹Ù„Ù‰ ÙÙŠØ³Ø¨ÙˆÙƒ</a>
+      <div class="actions">
+        <button class="btn b-wa" data-target="p3" data-net="wa">واتساب</button>
+        <button class="btn b-fb" data-target="p3" data-net="fb">فيسبوك</button>
+        <button class="btn b-tg" data-target="p3" data-net="tg">تيليجرام</button>
+        <button class="btn b-x" data-target="p3" data-net="x">منصة X</button>
+        <button class="btn b-copy" data-target="p3">نسخ فقط</button>
       </div>
-      <div class="small">Ø§Ù„Ø£ÙØ¶Ù„: Ø§Ù†Ø³Ø® Ø§Ù„Ù…Ù†Ø´ÙˆØ± ÙƒØ§Ù…Ù„ ÙˆØ§Ù„ØµÙ‚Ù‡ Ø¯Ø§Ø®Ù„ Ø§Ù„Ø¬Ø±ÙˆØ¨ (Ø£Ù‚ÙˆÙ‰ Ù…Ù† Ù…Ø´Ø§Ø±ÙƒØ© Ø§Ù„Ø±Ø§Ø¨Ø· ÙÙ‚Ø·).</div>
     </div>
 
     <div class="card">
-      <h2>2) Ø±Ø³Ø§Ù„Ø© ÙˆØ§ØªØ³Ø§Ø¨ / Ù…Ø§Ø³Ù†Ø¬Ø± Ù…Ø¨Ø§Ø´Ø±Ø©</h2>
-      <textarea id="post2">Ø§Ù„Ø³Ù„Ø§Ù… Ø¹Ù„ÙŠÙƒÙ…ØŒ
-Ù„Ùˆ Ø¨ØªØ­ØªØ§Ø¬ ØªØ·Ù„Ø¹ ÙÙˆØ§ØªÙŠØ± Ø£Ùˆ Ø¹Ø±ÙˆØ¶ Ø£Ø³Ø¹Ø§Ø± Ø¨Ø´ÙƒÙ„ Ø§Ø­ØªØ±Ø§ÙÙŠ Ø¨Ø³Ø±Ø¹Ø©ØŒ Ø´ÙˆÙ Ø§Ù„Ø¯ÙŠÙ…Ùˆ Ø¯Ù‡:
+      <h2>4) رسالة خاصة للعملاء المحتملين (قبل ما تبعت — اسأل الأول باحترام)</h2>
+      <p class="hint">ماتبعتش رسائل جماعية مزعجة لناس غريبة. ابعتها بس لحد طلب عرض سعر أو بيدور على قوالب فعلاً.</p>
+      <textarea id="p4">أهلاً بحضرتك 👋
+جاهز ليك أداة مجانية تعمل بيها فواتير وعروض أسعار PDF احترافية في دقيقة بدون برامج ولا تسجيل:
 https://aslly5144-crypto.github.io/web-tools-ar/
 
-Ø£Ù‚Ø¯Ø± Ø£Ø¬Ù‡Ø² Ù„Ùƒ Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ø¨Ø§Ø³Ù… Ù†Ø´Ø§Ø·Ùƒ + Ø§Ù„Ù„ÙˆØ¬Ùˆ + Ø§Ù„Ø£Ù„ÙˆØ§Ù† + Ø±Ø§Ø¨Ø· Ø®Ø§Øµ Ø¨Ùƒ.
-Ù„Ùˆ Ù…Ù‡ØªÙ… Ø§Ø¨Ø¹ØªÙ„ÙŠ ØªÙØ§ØµÙŠÙ„ Ù†Ø´Ø§Ø·Ùƒ ÙˆØ£Ù†Ø§ Ø£Ù‚ÙˆÙ„Ùƒ Ø§Ù„Ø³Ø¹Ø± ÙˆØ§Ù„Ù…Ø¯Ø©.</textarea>
-      <div class="row">
-        <button class="btn" onclick="copyText('post2')">Ù†Ø³Ø® Ø§Ù„Ø±Ø³Ø§Ù„Ø©</button>
-        <a class="btn g" target="_blank" href="https://wa.me/?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B4%D9%88%D9%81%20%D8%AF%D9%8A%D9%85%D9%88%20%D9%85%D9%88%D9%84%D8%AF%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1%20%D9%88%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1%3A%20https%3A%2F%2Faslly5144-crypto.github.io%2Fweb-tools-ar%2F">ÙØªØ­ ÙˆØ§ØªØ³Ø§Ø¨ Ù„Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø±Ø³Ø§Ù„Ø©</a>
+ولو تحب قوالب Excel وWord جاهزة لإدارة شغلك، فيه عينة مجانية تقدر تحملها هنا:
+https://medomedonazih.gumroad.com/l/nglasb
+
+وأي وقت حابب قالب متخصص باسم شركتك ابعتلي رسالة هنا على واتساب وسعادتي أساعدك.</textarea>
+      <div class="actions">
+        <button class="btn b-wa" data-target="p4" data-net="wa">واتساب</button>
+        <button class="btn b-fb" data-target="p4" data-net="fb">فيسبوك</button>
+        <button class="btn b-copy" data-target="p4">نسخ فقط</button>
       </div>
     </div>
 
     <div class="card">
-      <h2>3) ÙˆØµÙ Ø®Ø¯Ù…Ø© Ù„Ø®Ù…Ø³Ø§Øª / Ù…Ø³ØªÙ‚Ù„</h2>
-      <textarea id="post3">Ø¹Ù†ÙˆØ§Ù† Ù…Ù‚ØªØ±Ø­: Ø¥Ù†Ø´Ø§Ø¡ Ù…ÙˆÙ„Ø¯ ÙÙˆØ§ØªÙŠØ± Ø£Ùˆ Ø¹Ø±ÙˆØ¶ Ø£Ø³Ø¹Ø§Ø± PDF Ù…Ø®ØµØµ Ø¨Ø§Ø³Ù… Ù†Ø´Ø§Ø·Ùƒ
+      <h2>5) بوست خدمة التخصيص ($27) — للشركات الصغيرة والمحلات</h2>
+      <p class="hint">الربح الأعلى في أقل عدد مبيعات: 1 أو 2 عملاء تخصيص أفضل من عشرات الملفات الصغيرة.</p>
+      <textarea id="p5">🎨 خلّي ملفات شركتك باسمك وشعارك وألوانك — من غير ما تضيع وقتك في التصميم!
 
-Ø³Ø£Ù‚ÙˆÙ… Ø¨Ø¥Ù†Ø´Ø§Ø¡ Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ù„Ùƒ Ù…Ù† Ø£Ø¯Ø§Ø© ÙˆÙŠØ¨ Ø§Ø­ØªØ±Ø§ÙÙŠØ© Ù„Ø¥ØµØ¯Ø§Ø±:
-- ÙÙˆØ§ØªÙŠØ± PDF
-- Ø¹Ø±ÙˆØ¶ Ø£Ø³Ø¹Ø§Ø± PDF
+بنجهّز لك:
+📊 ملف Excel متكامل لميزانيتك ومتابعة مصروفاتك بمعادلات دقيقة
+📑 عرض تقديمي (Pitch Deck) احترافي جاهز للاجتماعات وتقديم الخدمات
 
-Ø§Ù„Ù…Ù…ÙŠØ²Ø§Øª:
-- Ø¥Ø¶Ø§ÙØ© Ø´Ø¹Ø§Ø±Ùƒ ÙˆØ§Ø³Ù… Ù†Ø´Ø§Ø·Ùƒ ÙˆØ¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªÙˆØ§ØµÙ„
-- ØªØ®ØµÙŠØµ Ø§Ù„Ø£Ù„ÙˆØ§Ù† ÙˆØ§Ù„Ø­Ù‚ÙˆÙ„ Ø­Ø³Ø¨ Ø´ØºÙ„Ùƒ
-- Ø¨Ù†ÙˆØ¯ + Ø®ØµÙ… + Ø¶Ø±ÙŠØ¨Ø© + Ø¹Ù…Ù„Ø§Øª
-- Ù…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¨Ø§Ø´Ø±Ø© ÙˆØ·Ø¨Ø§Ø¹Ø©/Ø­ÙØ¸ PDF
-- Ø±Ø§Ø¨Ø· Ø¬Ø§Ù‡Ø² Ù„Ù„Ù†Ø´Ø± ÙˆØ§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…
+💼 اطلب التخصيص مباشرة ($27) من هنا:
+https://medomedonazih.gumroad.com/l/bvnidi
 
-Ù„Ù„Ø¨Ø¯Ø¡ Ø£Ø­ØªØ§Ø¬:
-Ø§Ø³Ù… Ø§Ù„Ù†Ø´Ø§Ø·ØŒ Ø§Ù„Ø´Ø¹Ø§Ø± (Ø¥Ù† ÙˆØ¬Ø¯)ØŒ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„ØªÙŠ ØªØ±ÙŠØ¯ Ø¸Ù‡ÙˆØ±Ù‡Ø§ØŒ ÙˆØ§Ù„Ø£Ù„ÙˆØ§Ù† Ø§Ù„Ù…ÙØ¶Ù„Ø©.
+أو ابعت تفاصيل نشاطك واتساب وهنرد عليك فوراً: 01552620088
+https://wa.me/201552620088
 
-Ø¯ÙŠÙ…Ùˆ:
+🎁 ولو حابب تبدأ بنفسك، جرّب أدوات الفواتير المجانية والعينة المجانية:
 https://aslly5144-crypto.github.io/web-tools-ar/</textarea>
-      <div class="row">
-        <button class="btn" onclick="copyText('post3')">Ù†Ø³Ø® ÙˆØµÙ Ø§Ù„Ø®Ø¯Ù…Ø©</button>
-        <a class="btn light" target="_blank" href="https://khamsat.com/">ÙØªØ­ Ø®Ù…Ø³Ø§Øª</a>
-        <a class="btn light" target="_blank" href="https://mostaql.com/">ÙØªØ­ Ù…Ø³ØªÙ‚Ù„</a>
+      <div class="actions">
+        <button class="btn b-wa" data-target="p5" data-net="wa">واتساب</button>
+        <button class="btn b-fb" data-target="p5" data-net="fb">فيسبوك</button>
+        <button class="btn b-tg" data-target="p5" data-net="tg">تيليجرام</button>
+        <button class="btn b-copy" data-target="p5">نسخ فقط</button>
       </div>
     </div>
-
-    <div class="card">
-      <h2>Ø®Ø·Ø© Ø³Ø±ÙŠØ¹Ø© (10 Ø¯Ù‚Ø§Ø¦Ù‚)</h2>
-      <ul>
-        <li>Ø§Ù†Ø³Ø® Ù…Ù†Ø´ÙˆØ± ÙÙŠØ³Ø¨ÙˆÙƒ ÙˆØ§Ù†Ø´Ø±Ù‡ ÙÙŠ 5 Ø¬Ø±ÙˆØ¨Ø§Øª ÙØ±ÙŠÙ„Ø§Ù†Ø³Ø±Ø²/Ù…Ø­Ø§Ø³Ø¨Ø©.</li>
-        <li>Ø§Ø¨Ø¹Øª Ø±Ø³Ø§Ù„Ø© ÙˆØ§ØªØ³Ø§Ø¨ Ù„Ù€ 10 Ù…Ø¹Ø§Ø±Ù Ø´ØºØ§Ù„ÙŠÙ† ÙØ±ÙŠÙ„Ø§Ù†Ø³/Ø®Ø¯Ù…Ø§Øª.</li>
-        <li>Ø§Ù†Ø´Ø± Ø§Ù„Ø®Ø¯Ù…Ø© Ø¹Ù„Ù‰ Ø®Ù…Ø³Ø§Øª Ø£Ùˆ Ù…Ø³ØªÙ‚Ù„ Ø¨Ù†ÙØ³ Ø§Ù„ÙˆØµÙ.</li>
-        <li>Ø£ÙŠ Ø­Ø¯ ÙŠØ±Ø¯: Ø§Ø¨Ø¹ØªÙ„Ù‡ Ø§Ù„Ø¯ÙŠÙ…Ùˆ ÙˆØ§Ø·Ù„Ø¨ ØªÙØ§ØµÙŠÙ„ Ù†Ø´Ø§Ø·Ù‡ Ù„Ø¹Ù…Ù„ Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ©.</li>
-      </ul>
-      <p class="small">Ø§Ù„Ø¯Ø®Ù„ Ø¨ÙŠÙŠØ¬ÙŠ Ù…Ù† Ø¨ÙŠØ¹ Ø§Ù„ØªØ®ØµÙŠØµ ÙˆØ§Ù„Ù…ØªØ§Ø¨Ø¹Ø©ØŒ Ù…Ø´ Ù…Ù† Ù…Ø¬Ø±Ø¯ Ù†Ø´Ø± Ø§Ù„Ø£Ø¯Ø§Ø©.</p>
-    </div>
-
-    <div class="card">
-      <h2>ملفات مساعدة</h2>
-      <div class="row">
-        <a class="btn light" href="banner.html" target="_blank">فتح صورة/بانر الإعلان</a>
-        <a class="btn light" href="leads-tracker.csv">تحميل ملف متابعة العملاء (CSV)</a>
-      </div>
-      <div class="small">افتح البانر واعمل Screenshot واستخدمه مع المنشور.</div>
-    </div>
-    <p><a href="../index.html">â† Ø§Ù„Ø±Ø¬ÙˆØ¹ Ù„Ù„ØµÙØ­Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©</a></p>
   </div>
 
+  <div class="toast" id="toast">تم النسخ وفتح المشاركة ✔</div>
+
   <script>
-    async function copyText(id) {
-      const el = document.getElementById(id);
-      el.select();
-      el.setSelectionRange(0, 99999);
+    const SITE = 'https://aslly5144-crypto.github.io/web-tools-ar/';
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg || 'تم النسخ ✔';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2600);
+    }
+    async function copyText(text){
       try {
-        await navigator.clipboard.writeText(el.value);
-        alert('ØªÙ… Ø§Ù„Ù†Ø³Ø® âœ…');
-      } catch (e) {
-        document.execCommand('copy');
-        alert('ØªÙ… Ø§Ù„Ù†Ø³Ø® âœ…');
+        await navigator.clipboard.writeText(text);
+      } catch(e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
       }
     }
+    function firstUrl(text){
+      const m = text.match(/https?:\/\/[^\s]+/);
+      return m ? m[0] : SITE;
+    }
+    document.querySelectorAll('button[data-target]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const ta = document.getElementById(btn.dataset.target);
+        const text = ta.value.trim();
+        const net = btn.dataset.net;
+        await copyText(text);
+        if (!net) { showToast('اتنسخ النص — الصقه في أي مكان ✔'); return; }
+        let url = '';
+        if (net === 'wa') url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        else if (net === 'fb') url = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(firstUrl(text)) + '&quote=' + encodeURIComponent(text);
+        else if (net === 'tg') url = 'https://t.me/share/url?url=' + encodeURIComponent(firstUrl(text)) + '&text=' + encodeURIComponent(text);
+        else if (net === 'x') url = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener');
+        showToast('اتنسخ النص وفتح المشاركة — الصق لو ناقص ✔');
+      });
+    });
   </script>
 </body>
 </html>
-

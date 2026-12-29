@@ -3,89 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ù…Ø´Ø§Ø±ÙŠØ¹ Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„ØªØ´ØºÙŠÙ„</title>
+  <title>فواتير وعروض أسعار مجانية + قوالب جاهزة لشغلك</title>
+  <meta name="description" content="اعمل فاتورة أو عرض سعر احترافي مجاناً في دقيقة، وحمّل قوالب Excel وعروض تقديمية جاهزة لشغلك." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f6f7fb; --panel:#fff; --ink:#1a1f2b; --muted:#6b7285; --line:#e6e8ef; --g:#1f7a5a; --b:#2f5ea6; --wa:#1f8f4e; }
-    *{box-sizing:border-box} body{margin:0;font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-    .wrap{max-width:1100px;margin:0 auto;padding:32px 20px}
-    .hero{background:linear-gradient(135deg,#1f7a5a 0%,#2f5ea6 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
-    .hero h1{margin:0 0 8px;font-size:34px} .hero p{margin:0;opacity:.95;max-width:760px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 6px 24px rgba(26,31,43,.05)}
-    .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}
-    .g{background:#e9f6f1;color:#155a43}.b{background:#edf3fb;color:#244a84}
-    .card h2{margin:0 0 8px;font-size:22px}.card p{margin:0 0 14px;color:var(--muted)}
-    .meta{font-size:13px;color:#4b5565;margin-bottom:16px}
-    .btn{display:inline-block;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:14px}
-    .btn-g{background:var(--g);color:#fff}.btn-b{background:var(--b);color:#fff}.btn-wa{background:var(--wa);color:#fff}
-    .section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
-    .section h3{margin:0 0 10px;font-size:20px}
-    ul{margin:0;padding-right:20px} li{margin:8px 0}
-    .note{margin-top:14px;padding:12px 14px;background:#fffaf0;border:1px solid #f2e3b8;border-radius:10px;color:#6a5a2a;font-size:14px}
-    .cta{background:linear-gradient(135deg,#f0fbf6 0%,#eef4fd 100%);border:1px solid #d7e6dd;border-radius:16px;padding:24px;margin-top:18px}
-    .cta h3{margin:0 0 8px;font-size:22px}
-    .cta p{margin:0 0 14px;color:#445063}
-    .cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .small{font-size:13px;color:var(--muted);margin-top:10px}
-    .footer{margin-top:20px;color:var(--muted);font-size:13px}
-    code{background:#f2f4f8;padding:2px 6px;border-radius:6px}
+    :root{--bg:#f5f7fb;--panel:#fff;--ink:#16202e;--muted:#5b6577;--line:#e4e8f0;--g:#157a56;--b:#2b59a8;--wa:#1fa855;--gold:#b7791f}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 48px}
+    .hero{background:linear-gradient(135deg,#146c4d 0%,#2b59a8 100%);color:#fff;border-radius:22px;padding:36px 28px;margin-bottom:26px;box-shadow:0 14px 34px rgba(20,108,77,.18)}
+    .hero h1{margin:0 0 10px;font-size:32px;line-height:1.4}
+    .hero p{margin:0 0 20px;opacity:.96;font-size:18px;max-width:760px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 20px;font-size:16px;border:0;cursor:pointer;transition:.15s;font-family:inherit}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-light{background:#fff;color:#146c4d}
+    .btn-wa{background:var(--wa);color:#fff}
+    .btn-primary{background:var(--g);color:#fff;width:100%}
+    .btn-dark{background:#16202e;color:#fff;width:100%}
+    .btn-outline{background:#fff;color:var(--g);border:2px solid var(--g)}
+    .sec-title{margin:30px 0 6px;font-size:24px}
+    .sec-sub{margin:0 0 16px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(22,32,46,.04)}
+    .card h3{margin:0 0 8px;font-size:20px}
+    .card p{margin:0 0 14px;color:var(--muted);flex:1}
+    .tag{display:inline-block;background:#e8f6ef;color:var(--g);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:10px;width:fit-content}
+    .tag.blue{background:#e9f0fc;color:var(--b)}
+    .tag.gold{background:#fdf3dc;color:var(--gold)}
+    .price{font-size:28px;font-weight:800;margin-bottom:12px;color:var(--ink)}
+    .price small{font-size:14px;color:var(--muted);font-weight:600}
+    ul.feats{margin:0 0 16px;padding-right:18px;color:var(--ink);font-size:15px}
+    ul.feats li{margin-bottom:4px}
+    .cta-band{margin-top:32px;background:#e9f8ef;border:1px solid #bfe8cf;border-radius:20px;padding:26px;text-align:center}
+    .cta-band h2{margin:0 0 8px;color:#146c4d}
+    .cta-band p{margin:0 0 18px;color:#2c4d3d}
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+    footer a{color:var(--g);text-decoration:none;margin:0 6px}
+    @media(max-width:600px){.hero h1{font-size:25px}.hero p{font-size:16px}}
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <h1>Ø£Ø¯ÙˆØ§Øª ÙÙˆØ§ØªÙŠØ± ÙˆØ¹Ø±ÙˆØ¶ Ø£Ø³Ø¹Ø§Ø± Ø¬Ø§Ù‡Ø²Ø©</h1>
-      <p>Ø£Ù†Ø´Ø¦ ÙØ§ØªÙˆØ±Ø© Ø£Ùˆ Ø¹Ø±Ø¶ Ø³Ø¹Ø± Ø§Ø­ØªØ±Ø§ÙÙŠ ÙÙŠ Ø¯Ù‚ÙŠÙ‚Ø© â€” Ù…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¨Ø§Ø´Ø±Ø©ØŒ Ø®ØµÙ…/Ø¶Ø±ÙŠØ¨Ø©ØŒ Ø¹Ù…Ù„Ø§ØªØŒ ÙˆØ·Ø¨Ø§Ø¹Ø© PDF. Ø¬Ø±Ù‘Ø¨ Ø§Ù„Ø¯ÙŠÙ…Ùˆ Ø£Ùˆ Ø§Ø·Ù„Ø¨ Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ø¨Ø§Ø³Ù… Ù†Ø´Ø§Ø·Ùƒ.</p>
+      <h1>فواتير وعروض أسعار جاهزة في دقيقة — مجاناً</h1>
+      <p>اعمل فاتورة أو عرض سعر احترافي واطبعه PDF من موبايلك أو كمبيوترك، وحمّل قوالب Excel وعروض تقديمية تختصر عليك شغل ساعات.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="invoice-generator/">افتح مولد الفواتير ←</a>
+        <a class="btn btn-wa" href="https://wa.me/201552620088?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%82%D9%88%D8%A7%D9%84%D8%A8%20%D9%88%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5" target="_blank" rel="noopener">تواصل واتساب</a>
+      </div>
     </section>
 
+    <h2 class="sec-title">أدوات مجانية فورية (بدون تسجيل)</h2>
+    <p class="sec-sub">بياناتك بتفضل على جهازك فقط — اطبع أو احفظ PDF وابعتها لعميلك على طول.</p>
     <div class="grid">
-      <article class="card">
-        <span class="badge g">Ø¬Ø§Ù‡Ø²</span>
-        <h2>Ù…ÙˆÙ„Ø¯ Ø§Ù„ÙÙˆØ§ØªÙŠØ±</h2>
-        <p>Ø¥Ù†Ø´Ø§Ø¡ ÙØ§ØªÙˆØ±Ø© Ø§Ø­ØªØ±Ø§ÙÙŠØ© Ù…Ø¹ Ø¨Ù†ÙˆØ¯ ÙˆØ¶Ø±ÙŠØ¨Ø© ÙˆØ¹Ù…Ù„Ø§Øª Ù…ØªØ¹Ø¯Ø¯Ø© ÙˆÙ…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¨Ø§Ø´Ø±Ø© ÙˆØ·Ø¨Ø§Ø¹Ø© PDF.</p>
-        <div class="meta">Ø§Ù„Ù…Ø³Ø§Ø±: <code>invoice-generator/index.html</code></div>
-        <a class="btn btn-g" href="invoice-generator/index.html">Ø¬Ø±Ù‘Ø¨ Ù…ÙˆÙ„Ø¯ Ø§Ù„ÙÙˆØ§ØªÙŠØ±</a>
-      </article>
-
-      <article class="card">
-        <span class="badge b">Ø¬Ø§Ù‡Ø²</span>
-        <h2>Ù…ÙˆÙ„Ø¯ Ø¹Ø±ÙˆØ¶ Ø§Ù„Ø£Ø³Ø¹Ø§Ø±</h2>
-        <p>Ø¥Ù†Ø´Ø§Ø¡ Ø¹Ø±Ø¶ Ø³Ø¹Ø± ÙˆØ§Ø¶Ø­ Ù„Ù„Ø¹Ù…ÙŠÙ„ Ù…Ø¹ Ø®ØµÙ… ÙˆØ¶Ø±ÙŠØ¨Ø© ÙˆØªØ§Ø±ÙŠØ® ØµÙ„Ø§Ø­ÙŠØ© ÙˆØ®Ø§Ù†Ø© Ù‚Ø¨ÙˆÙ„/ØªÙˆÙ‚ÙŠØ¹.</p>
-        <div class="meta">Ø§Ù„Ù…Ø³Ø§Ø±: <code>quote-generator/index.html</code></div>
-        <a class="btn btn-b" href="quote-generator/index.html">Ø¬Ø±Ù‘Ø¨ Ù…ÙˆÙ„Ø¯ Ø¹Ø±ÙˆØ¶ Ø§Ù„Ø£Ø³Ø¹Ø§Ø±</a>
-      </article>
+      <div class="card">
+        <span class="tag">مجاني 100%</span>
+        <h3>مولد الفواتير</h3>
+        <p>فاتورة احترافية باسم شركتك وشعارك، حساب تلقائي للإجمالي والضريبة، وطباعة أو حفظ PDF بجودة عالية.</p>
+        <a class="btn btn-primary" href="invoice-generator/">افتح مولد الفواتير</a>
+      </div>
+      <div class="card">
+        <span class="tag blue">مجاني 100%</span>
+        <h3>مولد عروض الأسعار</h3>
+        <p>عرض سعر منظم وواضح لعملائك مع تفاصيل الخدمات والأسعار ومدة الصلاحية — جاهز للإرسال في ثوانٍ.</p>
+        <a class="btn btn-primary" href="quote-generator/">افتح مولد عروض الأسعار</a>
+      </div>
     </div>
 
-    <section class="cta">
-      <h3>Ø¹Ø§ÙŠØ² Ù†Ø³Ø®Ø© Ø¨Ø§Ø³Ù… Ù†Ø´Ø§Ø·ÙƒØŸ</h3>
-      <p>Ø£Ø®ØµØµ Ù„Ùƒ Ø§Ù„Ø£Ø¯Ø§Ø© Ø¨Ø´Ø¹Ø§Ø±Ùƒ ÙˆØ§Ø³Ù…Ùƒ ÙˆØ¨ÙŠØ§Ù†Ø§ØªÙƒ ÙˆØ£Ù„ÙˆØ§Ù†Ùƒ ÙˆØ±Ø§Ø¨Ø· Ø®Ø§Øµ â€” Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù… Ø£Ù…Ø§Ù… Ø¹Ù…Ù„Ø§Ø¦Ùƒ.</p>
-      <div class="cta-row">
-        <a class="btn btn-wa" id="waBtn" href="https://wa.me/201552620088?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%86%D8%B3%D8%AE%D8%A9%20%D9%85%D8%AE%D8%B5%D8%B5%D8%A9%20%D9%85%D9%86%20%D9%85%D9%88%D9%84%D8%AF%20%D8%A7%D9%84%D9%81%D9%88%D8%A7%D8%AA%D9%8A%D8%B1/%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1" target="_blank" rel="noopener">Ø§Ø·Ù„Ø¨ Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ø¹Ù„Ù‰ ÙˆØ§ØªØ³Ø§Ø¨</a>
-        <a class="btn btn-b" href="marketing/copy-paste.md">Ù†ØµÙˆØµ ØªØ³ÙˆÙŠÙ‚ Ø¬Ø§Ù‡Ø²Ø©</a>
+    <h2 class="sec-title">قوالب جاهزة للتحميل الفوري</h2>
+    <p class="sec-sub">ابدأ بالعينة المجانية، ولو عجبتك الباقات الكاملة توصلك فوراً بعد الدفع.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">عينة مجانية</span>
+        <h3>متتبع الميزانية الشهرية (Excel)</h3>
+        <ul class="feats">
+          <li>ملف Excel منسق وجاهز للاستخدام</li>
+          <li>معادلات تلقائية لحساب المصروفات</li>
+          <li>جرّب جودة شغلنا قبل الشراء</li>
+        </ul>
+        <div class="price">$0 <small>مجاناً</small></div>
+        <a class="btn btn-outline" href="https://medomedonazih.gumroad.com/l/nglasb" target="_blank" rel="noopener">حمّل العينة المجانية</a>
       </div>
-      <div class="small">Ø¶Ø¹ Ø±Ù‚Ù… Ø§Ù„ÙˆØ§ØªØ³Ø§Ø¨ ÙÙŠ Ø±Ø§Ø¨Ø· Ø§Ù„Ø²Ø± Ø¯Ø§Ø®Ù„ <code>index.html</code> Ù…ÙƒØ§Ù† <code>201552620088</code> (Ù…Ø«Ø§Ù„: 201000000000).</div>
+
+      <div class="card">
+        <span class="tag blue">الأكثر طلباً</span>
+        <h3>باقة قوالب الأعمال المصغرة</h3>
+        <ul class="feats">
+          <li>نموذج فاتورة احترافي</li>
+          <li>خطة محتوى لمدة 30 يوماً</li>
+          <li>نموذج عرض خدمات (Proposal) + سيرة ذاتية CV</li>
+          <li>قابلة للتعديل فوراً</li>
+        </ul>
+        <div class="price">$5 <small>تحميل فوري</small></div>
+        <a class="btn btn-primary" href="https://medomedonazih.gumroad.com/l/zfjied" target="_blank" rel="noopener">اشترِ الباقة الآن</a>
+      </div>
+
+      <div class="card">
+        <span class="tag blue">للمستقلين والشركات</span>
+        <h3>حقيبة المستندات والجداول</h3>
+        <ul class="feats">
+          <li>متتبع الميزانية بمعادلات ورسم بياني</li>
+          <li>عرض تقديمي Pitch Deck من 5 شرائح قابلة للتعديل</li>
+          <li>نصوص خدمات جاهزة بالعربي والإنجليزي + رسائل تواصل مع العملاء</li>
+        </ul>
+        <div class="price">$9 <small>تحميل فوري</small></div>
+        <a class="btn btn-primary" href="https://medomedonazih.gumroad.com/l/udsdjm" target="_blank" rel="noopener">احصل على الحقيبة</a>
+      </div>
+
+      <div class="card">
+        <span class="tag gold">خدمة مخصصة</span>
+        <h3>تخصيص Excel وعرض تقديمي لشغلك</h3>
+        <ul class="feats">
+          <li>نجهّز الملف باسم شركتك وألوانك وبياناتك</li>
+          <li>مناسب للعروض والاجتماعات والمتابعة المالية</li>
+          <li>بعد الدفع ترسل تفاصيلك ونجهزها لك</li>
+        </ul>
+        <div class="price">$27 <small>تخصيص كامل</small></div>
+        <a class="btn btn-dark" href="https://medomedonazih.gumroad.com/l/bvnidi" target="_blank" rel="noopener">اطلب التخصيص</a>
+      </div>
+    </div>
+
+    <section class="cta-band">
+      <h2>عايز قالب معدّل على مقاس شغلك بالظبط؟</h2>
+      <p>ابعت لنا نوع نشاطك واللون والشعار اللي تحبه على واتساب وهنرد عليك فوراً.</p>
+      <a class="btn btn-wa" href="https://wa.me/201552620088?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D9%82%D8%A7%D9%84%D8%A8%20%D9%85%D8%AE%D8%B5%D8%B5%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A" target="_blank" rel="noopener">كلّمنا على واتساب: 01552620088</a>
     </section>
 
-    <section class="section">
-      <h3>ÙƒÙŠÙ ØªØ³ØªÙÙŠØ¯ Ù…Ù†Ù‡Ø§ ÙØ¹Ù„ÙŠÙ‹Ø§ (Ø®Ø·ÙˆØ§Øª ÙˆØ§Ù‚Ø¹ÙŠØ©)</h3>
-      <ul>
-        <li><strong>Ø§Ù†Ø´Ø±Ù‡Ø§ Ù…Ø¬Ø§Ù†Ù‹Ø§:</strong> Ø§Ù„Ù…ÙˆÙ‚Ø¹ Ù…Ù†Ø´ÙˆØ± Ø¨Ø§Ù„ÙØ¹Ù„ Ø¹Ù„Ù‰ GitHub Pages.</li>
-        <li><strong>Ø§Ø³ØªÙ‡Ø¯Ù Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† Ù…Ø­Ø¯Ø¯ÙŠÙ†:</strong> ÙØ±ÙŠÙ„Ø§Ù†Ø³Ø±Ø²ØŒ Ù…Ø­Ø§Ø³Ø¨ÙŠÙ†ØŒ Ù…Ø·Ø§Ø¨Ø¹ ØµØºÙŠØ±Ø©ØŒ ÙˆÙ…ØªØ§Ø¬Ø± Ø®Ø¯Ù…Ø§Øª. Ø§Ø¹Ø±Ø¶ Ø§Ù„Ø£Ø¯Ø§Ø© ÙÙŠ Ù…Ø¬Ù…ÙˆØ¹Ø§Øª ÙÙŠØ³Ø¨ÙˆÙƒ/Ù„ÙŠÙ†ÙƒØ¯Ø¥Ù† Ø§Ù„Ù…Ù†Ø§Ø³Ø¨Ø©.</li>
-        <li><strong>Ù‚Ø¯Ù‘Ù… Ù†Ø³Ø®Ø© Ù…Ø®ØµØµØ© Ø¨ÙÙ„ÙˆØ³:</strong> ØªØ®ØµÙŠØµ Ø´Ø¹Ø§Ø±/Ø£Ù„ÙˆØ§Ù†/Ø­Ù‚ÙˆÙ„ Ø­Ø³Ø¨ Ù†Ø´Ø§Ø· Ø§Ù„Ø¹Ù…ÙŠÙ„ (Ø£Ø³Ø±Ø¹ Ø·Ø±ÙŠÙ‚Ø© Ù„Ù„Ø¯Ø®Ù„).</li>
-        <li><strong>Ø·ÙˆÙ‘Ø±Ù‡Ø§ Ù„Ù†Ø³Ø®Ø© Ù…Ø¯ÙÙˆØ¹Ø©:</strong> Ø­ÙØ¸ Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡ ÙˆØ§Ù„ÙÙˆØ§ØªÙŠØ±ØŒ Ø¥Ø±Ø³Ø§Ù„ Ø¨Ø§Ù„Ø¥ÙŠÙ…ÙŠÙ„ØŒ ØªØ³Ø¬ÙŠÙ„ Ø¯Ø®ÙˆÙ„ØŒ ÙˆØªÙ‚Ø§Ø±ÙŠØ±.</li>
-        <li><strong>Ø§Ø¬Ù…Ø¹ Ø·Ù„Ø¨Ø§Øª Ø­Ù‚ÙŠÙ‚ÙŠØ©:</strong> Ø§Ø³Ø£Ù„ Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…ÙŠÙ† Ù…Ø§Ø°Ø§ ÙŠÙ†Ù‚ØµÙ‡Ù… ÙˆØ¹Ø¯Ù‘Ù„ Ø¨Ø³Ø±Ø¹Ø©.</li>
-      </ul>
-      <div class="note">
-        <strong>Ù…Ù„Ø§Ø­Ø¸Ø© Ù…Ù‡Ù…Ø©:</strong> Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø¯Ø®Ù„ Ù…Ø¶Ù…ÙˆÙ† Ø£Ùˆ Ù…ÙˆØ¹Ø¯ Ù…Ø­Ø¯Ø¯ Ù„Ù„Ø±Ø¨Ø­. Ø§Ù„Ù†ØªÙŠØ¬Ø© ØªØ¹ØªÙ…Ø¯ Ø¹Ù„Ù‰ Ø¬ÙˆØ¯Ø© Ø§Ù„Ø¹Ø±Ø¶ØŒ Ø§Ù„Ù†Ø´Ø±ØŒ Ø§Ù„ØªØ³ÙˆÙŠÙ‚ØŒ ÙˆØ§Ù„Ø§Ø³ØªÙ…Ø±Ø§Ø± ÙÙŠ Ø§Ù„ØªØ·ÙˆÙŠØ±.
+    <footer>
+      <div>
+        <a href="invoice-generator/">الفواتير</a> |
+        <a href="quote-generator/">عروض الأسعار</a> |
+        <a href="https://medomedonazih.gumroad.com" target="_blank" rel="noopener">متجرنا على Gumroad</a>
       </div>
-    </section>
-
-    <div class="footer">Ø§Ø¨Ø¯Ø£ Ø§Ù„Ø¢Ù†: Ø¹Ø¯Ù‘Ù„ Ø±Ù‚Ù… Ø§Ù„ÙˆØ§ØªØ³Ø§Ø¨ ÙÙŠ Ø§Ù„ØµÙØ­Ø©ØŒ Ø«Ù… Ø§Ù†Ø´Ø± Ø±Ø§Ø¨Ø· Ø§Ù„Ø¯ÙŠÙ…Ùˆ Ù…Ø¹ Ø£Ø­Ø¯ Ø§Ù„Ù†ØµÙˆØµ Ø§Ù„Ø¬Ø§Ù‡Ø²Ø© ÙÙŠ <code>marketing/copy-paste.md</code>.</div>
+    </footer>
   </div>
 </body>
 </html>
-
-
