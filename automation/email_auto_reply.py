@@ -197,7 +197,7 @@ def poll_account(account, settings, reply_body, claude_agent=None):
             try:
                 incoming = body_text(parsed)
                 personalized = reply_body
-                if claude_agent is not None:
+                if claude_agent is not None and has_claude_key():
                     personalized, _ = claude_agent.generate_reply(
                         name, addr, subject, incoming, reply_body, settings
                     )
@@ -247,9 +247,17 @@ def main():
     reply_body = build_reply(settings)
     claude_agent = load_claude_agent()
     poll_seconds = int(settings.get("poll_seconds", 60))
-    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية | Claude: {'مفعّل' if claude_agent else 'الرد الثابت'}")
+    has_key = has_claude_key()
+    mode_label = "Claude" if (claude_agent and has_key) else "الرد الثابت المجاني"
+    log(f"شغّال على {len(accounts)} حساب/حسابات | فحص كل {poll_seconds} ثانية | الوضع: {mode_label}")
 
     while True:
+        fresh = active_accounts()
+        if fresh:
+            accounts = fresh
+            settings = load_json(SETTINGS_FILE, settings)
+            reply_body = build_reply(settings)
+            poll_seconds = int(settings.get("poll_seconds", 60))
         for account in accounts:
             try:
                 poll_account(account, settings, reply_body, claude_agent)
