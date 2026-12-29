@@ -68,6 +68,7 @@
     document.getElementById('cA1').value = 'شركة الأفق للتجارة والخدمات';
     document.getElementById('cA2').value = 'القاهرة، مصر | 01012345678 | info@ofuq.example';
     document.getElementById('cB5').value = 'شركة النور للتجارة';
+    document.getElementById('cA7').value = 'شروط الدفع: الدفع خلال 14 يوم من تاريخ الفاتورة';
     document.getElementById('cB6').value = '01098765432 | accounts@alnoor.com';
     document.getElementById('cE4').value = 'INV-2026-001';
     document.getElementById('cE5').value = today(0);

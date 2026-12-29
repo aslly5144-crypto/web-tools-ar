@@ -34,8 +34,9 @@
         <div class="grid-top">
           <div class="right-col">
             <div class="inv-title">فاتورة</div>
-            <input id="cB5" class="client-name" value="شركة النور للتجارة" aria-label="اسم العميل" title="اسم العميل — خلية B5" />
-            <input id="cB6" class="muted-input" value="01098765432 | accounts@alnoor.com" aria-label="بيانات تواصل العميل" title="بيانات العميل — خلية B6" />
+            <input id="cB5" class="client-name" value="شركة النور للتجارة" aria-label="اسم العميل" title="اسم العميل — خلية A5 (النطاق A5:B5)" />
+            <input id="cA7" class="muted-input" value="شروط الدفع: الدفع خلال 14 يوم من تاريخ الفاتورة" aria-label="شروط الدفع" title="شروط الدفع — خلية A7 (النطاق A7:B7)" />
+            <input id="cB6" class="muted-input" value="01098765432 | accounts@alnoor.com" aria-label="بيانات تواصل العميل" title="بيانات العميل — خلية A6 (النطاق A6:B6)" />
           </div>
           <div class="meta-table">
             <div class="meta-row"><span class="meta-label">رقم الفاتورة</span><input id="cE4" class="meta-val editable" value="INV-2026-001" title="رقم الفاتورة — خلية E4" /></div>
@@ -69,15 +70,15 @@
         <div class="bottom-grid">
           <div class="notes-box">
             <label for="cNotes">ملاحظات</label>
-            <textarea id="cNotes" rows="5">شكرًا لتعاملكم معنا.
+            <textarea id="cNotes" rows="5" title="ملاحظات — خلية A20 (النطاق A20:B25)">شكرًا لتعاملكم معنا.
 الأسعار قابلة للتعديل حسب الاتفاق.
 يرجى السداد في الموعد المحدد.</textarea>
           </div>
           <div class="totals">
             <div class="tot-row calc-hover" title="=SUM(E10:E19)"><span>المجموع الفرعي</span><strong id="tSub" class="calc-cell">0.00</strong></div>
-            <div class="tot-row"><span>نسبة الخصم (%)</span><input id="pDisc" type="number" min="0" max="100" step="1" value="5" class="pct-input" title="نسبة الخصم — خلية E21 (إدخال يدوي)" /></div>
+            <div class="tot-row"><span>نسبة الخصم (%)</span><input id="pDisc" type="number" min="0" max="100" step="1" value="5" class="pct-input" title="نسبة الخصم — خلية E21 في أكسل (اكتب 5% أو 0.05)" /></div>
             <div class="tot-row calc-hover" title="=E20*E21"><span>قيمة الخصم</span><strong id="tDisc" class="calc-cell">0.00</strong></div>
-            <div class="tot-row calc-hover-vat" title="نسبة الضريبة — خلية E23 (إدخال يدوي)"><span>ضريبة القيمة المضافة (%)</span><input id="pTax" type="number" min="0" max="100" step="1" value="14" class="pct-input" /></div>
+            <div class="tot-row calc-hover-vat" title="نسبة الضريبة — خلية E23 في أكسل (اكتب 14% أو 0.14)"><span>ضريبة القيمة المضافة (%)</span><input id="pTax" type="number" min="0" max="100" step="1" value="14" class="pct-input" /></div>
             <div class="tot-row calc-hover" title="=(E20-E22)*E23"><span>قيمة الضريبة</span><strong id="tTax" class="calc-cell">0.00</strong></div>
             <div class="tot-row grand calc-hover" title="=(E20-E22)+E24"><span>الإجمالي المستحق</span><strong id="tGrand" class="calc-cell">0.00</strong></div>
             <div class="cur-hint">العملة المحددة: <b id="curLabel">ج.م</b> (خلية E7)</div>
