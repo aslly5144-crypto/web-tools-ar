@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقسيطي - حاسبة تقسيط وجدول دفعات عربي</title>
+<style>
+@font-face{font-family:Cairo;src:url('../fonts/Cairo.ttf') format('truetype');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fb;color:#12203a;font-family:Cairo,'Segoe UI',Tahoma,sans-serif;line-height:1.7}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0;font-size:26px}
+.badge{background:#e8f0ff;color:#1d4ed8;padding:4px 12px;border-radius:999px;font-size:13px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;box-shadow:0 6px 24px rgba(15,23,42,.05);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+input,select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700}
+.primary{background:#1d4ed8;color:#fff}
+.ghost{background:#eef2ff;color:#1e3a8a}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:14px}
+.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px}
+.stat span{display:block;font-size:13px;color:#475569}
+.stat strong{font-size:20px;color:#0f172a}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border-bottom:1px solid #e2e8f0;padding:9px 8px;text-align:right}
+th{background:#f1f5f9;color:#334155}
+.note{font-size:13px;color:#64748b;margin-top:10px}
+footer{text-align:center;color:#64748b;font-size:13px;padding:14px}
+@page{size:A4;margin:14mm}
+@media print{body{background:#fff}.no-print{display:none}.card{box-shadow:none;border-color:#cbd5e1}header{margin-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>تقسيطي</h1><div class="note">حاسبة تقسيط وجدول دفعات عربي — تعمل محليًا بدون إنترنت أو تسجيل</div></div>
+  <span class="badge">نسخة شخصية</span>
+</header>
+
+<section class="card no-print">
+  <div class="grid">
+    <div><label for="amount">قيمة السلعة / المبلغ (ج.م)</label><input id="amount" type="number" min="0" step="0.01" value="12000"></div>
+    <div><label for="down">المقدم (ج.م)</label><input id="down" type="number" min="0" step="0.01" value="2000"></div>
+    <div><label for="months">عدد الأقساط (شهر)</label><input id="months" type="number" min="1" max="120" step="1" value="12"></div>
+    <div><label for="rate">نسبة الزيادة / الفائدة الإجمالية (%)</label><input id="rate" type="number" min="0" max="300" step="0.01" value="10"></div>
+    <div><label for="start">تاريخ أول قسط</label><input id="start" type="date" value="2027-01-01"></div>
+    <div><label for="cur">العملة</label><select id="cur"><option value="ج.م">ج.م</option><option value="ر.س">ر.س</option><option value="د.إ">د.إ</option><option value="$">$</option></select></div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="btnCalc">احسب الجدول</button>
+    <button class="ghost" id="btnSample">مثال جاهز</button>
+    <button class="ghost" id="btnPrint">حفظ / طباعة PDF</button>
+  </div>
+  <div class="note">الزيادة تُحسب على المبلغ بعد المقدم، وتُوزَّع بالتساوي على الأقساط. النتيجة تقديرية للاتفاق بين الطرفين وليست عرض ائتمان رسمي.</div>
+</section>
+
+<section class="card">
+  <div class="summary" id="summary"></div>
+  <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>#</th><th>تاريخ الاستحقاق</th><th>قيمة القسط</th><th>المتبقي بعد القسط</th></tr></thead><tbody></tbody></table></div>
+</section>
+<footer>تقسيطي — أداة محلية بلا تخزين بيانات أو اتصال بالإنترنت</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, cur) => new Intl.NumberFormat('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.round(n*100)/100) + ' ' + cur;
+function calc(){
+  const amount = Math.max(0, parseFloat($('amount').value)||0);
+  const down = Math.max(0, Math.min(amount, parseFloat($('down').value)||0));
+  const months = Math.max(1, Math.min(120, parseInt($('months').value)||1));
+  const rate = Math.max(0, parseFloat($('rate').value)||0);
+  const cur = $('cur').value;
+  const principal = amount - down;
+  const total = principal * (1 + rate/100);
+  const installment = total / months;
+  let remaining = total;
+  const start = $('start').value ? new Date($('start').value + 'T00:00:00') : new Date();
+  $('summary').innerHTML = [
+    ['المبلغ بعد المقدم', fmt(principal,cur)],
+    ['إجمالي الزيادة', fmt(total-principal,cur)],
+    ['إجمالي الأقساط', fmt(total,cur)],
+    ['قيمة القسط الشهري', fmt(installment,cur)]
+  ].map(([k,v])=>`<div class="stat"><span>${k}</span><strong>${v}</strong></div>`).join('');
+  const rows = [];
+  for(let i=1;i<=months;i++){
+    const d = new Date(start); d.setMonth(d.getMonth() + i - 1);
+    const dateTxt = new Intl.DateTimeFormat('ar-EG',{year:'numeric',month:'long',day:'numeric'}).format(d);
+    remaining = Math.max(0, remaining - installment);
+    rows.push(`<tr><td>${i}</td><td>${dateTxt}</td><td>${fmt(installment,cur)}</td><td>${fmt(i===months?0:remaining,cur)}</td></tr>`);
+  }
+  $('tbl').querySelector('tbody').innerHTML = rows.join('');
+}
+$('btnCalc').addEventListener('click', calc);
+$('btnSample').addEventListener('click', ()=>{
+  $('amount').value='12000'; $('down').value='2000'; $('months').value='12'; $('rate').value='10'; calc();
+});
+$('btnPrint').addEventListener('click', ()=>window.print());
+['amount','down','months','rate','start','cur'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script>
+</body>
+</html>

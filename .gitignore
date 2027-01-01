@@ -4,6 +4,7 @@
 
 accounts.json
 automation/state/
+automation/reports/
 *.pyc
 
 api_key.txt
